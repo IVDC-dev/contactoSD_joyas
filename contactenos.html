@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contáctenos — SD Joyas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #C9A84C;
+      --gold-light: #F0DFA0;
+      --gold-pale:  #FAF5E8;
+      --gold-dark:  #8C6E28;
+      --bg:         #FDFBF5;
+      --surface:    #FFFFFF;
+      --border:     #E8DFC8;
+      --text:       #1C1A14;
+      --muted:      #7A7260;
+      --danger:     #9B3A2A;
+      --success-bg: #EFF5EA;
+      --success-txt:#2E5C1E;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--gold-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1C1A14 0%, #2E2920 60%, #3A3220 100%);
+      padding: 4rem 2rem 3.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(201,168,76,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(32px, 5.5vw, 52px);
+      color: #FAF5E8;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(240,223,160,0.7);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+
+    /* ornament */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.5rem auto 0;
+      color: var(--gold);
+      opacity: 0.6;
+      font-size: 18px;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      max-width: 660px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2.5rem;
+      box-shadow: 0 2px 24px rgba(180,150,60,0.06);
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gem-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .form-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    .form-header p {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── FIELDS ── */
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .req { color: var(--gold-dark); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      background: var(--gold-pale);
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      padding: 10px 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #B8AD94;
+      font-weight: 300;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+
+    input.error, textarea.error {
+      border-color: var(--danger);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.7;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #B8AD94;
+      letter-spacing: 0.03em;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.75rem 0 1.5rem;
+    }
+
+    /* ── SUBMIT ── */
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--gold-dark);
+      color: #FAF5E8;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-submit:hover { background: #6E5020; }
+    .btn-submit:active { transform: scale(0.99); }
+
+    /* ── SUCCESS ── */
+    .success-banner {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid #B5D4A0;
+      border-radius: 1px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+      color: var(--success-txt);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      align-items: flex-start;
+      gap: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .success-banner strong { font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1C1A14;
+      color: rgba(240,223,160,0.5);
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+    }
+
+    footer .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.75rem;
+    }
+
+    footer a {
+      color: rgba(240,223,160,0.4);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+
+    footer a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; }
+      .form-card { padding: 1.5rem 1.25rem; }
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="https://ivdc-dev.github.io/SD_joyas-/">SD <span>Joyas</span></a>
+    <ul class="nav-links">
+      <li><a href="https://ivdc-dev.github.io/SD_joyas-/pulseras/index.html">Pulseras</a></li>
+      <li><a href="https://ivdc-dev.github.io/SD_joyas-/dijes/index.html">Dijes</a></li>
+      <li><a href="https://ivdc-dev.github.io/SD_joyas-/cadenas/index.html">Cadenas</a></li>
+      <li><a href="https://ivdc-dev.github.io/SD_joyas-/anillos/index.html">Anillos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">SD Joyas &mdash; Joyería artesanal</p>
+    <h1>Escríbenos,<br><em>estamos para ti</em></h1>
+    <p>¿Tienes una pregunta, quieres un diseño personalizado o simplemente deseas saber más? Cuéntanos.</p>
+    <div class="ornament">✦</div>
+  </header>
+
+  <!-- FORM -->
+  <main>
+    <div class="form-card">
+
+      <div class="form-header">
+        <!-- gem SVG icon -->
+        <svg class="gem-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="16,4 28,12 22,28 10,28 4,12" fill="#F0DFA0" stroke="#C9A84C" stroke-width="1.2"/>
+          <polygon points="16,4 22,12 16,11 10,12" fill="#C9A84C" opacity="0.5"/>
+          <polygon points="10,12 16,11 22,12 16,28" fill="#C9A84C" opacity="0.25"/>
+        </svg>
+        <div>
+          <h2>Contáctenos</h2>
+          <p>Todos los campos marcados con * son obligatorios</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="nombres">Nombres <span class="req">*</span></label>
+          <input type="text" id="nombres" placeholder="Tu nombre" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="apellidos">Apellidos <span class="req">*</span></label>
+          <input type="text" id="apellidos" placeholder="Tus apellidos" autocomplete="family-name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Correo electrónico <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="correo@ejemplo.com" autocomplete="email" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="telefono">Teléfono / Celular</label>
+          <input type="tel" id="telefono" placeholder="300 123 4567" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="programa">Programa académico</label>
+          <input type="text" id="programa" placeholder="Tu programa" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="asunto">Asunto <span class="req">*</span></label>
+        <input type="text" id="asunto" placeholder="Motivo del contacto" />
+      </div>
+
+      <div class="field">
+        <label for="mensaje">Mensaje <span class="req">*</span></label>
+        <textarea id="mensaje" placeholder="Cuéntanos con detalle tu consulta o solicitud..."></textarea>
+        <span class="hint">Mínimo 20 caracteres.</span>
+      </div>
+
+      <hr class="divider" />
+
+      <button class="btn-submit" onclick="enviar()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        Enviar mensaje
+      </button>
+
+      <div class="success-banner" id="success">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <div>
+          <strong>¡Mensaje enviado!</strong><br>
+          Gracias por contactarnos. En breve te responderemos con toda la información que necesitas.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-brand">SD Joyas</p>
+    <p>Joyería artesanal de alta calidad &mdash; Elegancia que perdura</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/SD.joyeria_" target="_blank">Instagram</a>
+      <a href="https://wa.me/3181534250" target="_blank">WhatsApp</a>
+      <a href="https://www.tiktok.com/@SD.joyas" target="_blank">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    function enviar() {
+      const campos = [
+        { id: 'nombres',   label: 'Nombres' },
+        { id: 'apellidos', label: 'Apellidos' },
+        { id: 'email',     label: 'Correo electrónico' },
+        { id: 'asunto',    label: 'Asunto' },
+        { id: 'mensaje',   label: 'Mensaje' }
+      ];
+
+      document.querySelectorAll('input, textarea').forEach(el => el.classList.remove('error'));
+
+      for (const campo of campos) {
+        const el = document.getElementById(campo.id);
+        if (!el.value.trim()) {
+          el.classList.add('error');
+          el.focus();
+          alert('Por favor completa el campo: ' + campo.label);
+          return;
+        }
+      }
+
+      const email = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('email').classList.add('error');
+        document.getElementById('email').focus();
+        alert('Por favor ingresa un correo electrónico válido.');
+        return;
+      }
+
+      const mensaje = document.getElementById('mensaje').value.trim();
+      if (mensaje.length < 20) {
+        document.getElementById('mensaje').classList.add('error');
+        document.getElementById('mensaje').focus();
+        alert('El mensaje debe tener al menos 20 caracteres.');
+        return;
+      }
+
+      const banner = document.getElementById('success');
+      banner.style.display = 'flex';
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.querySelector('.btn-submit').disabled = true;
+      document.querySelector('.btn-submit').style.opacity = '0.45';
+    }
+  </script>
+
+</body>
+</html>
